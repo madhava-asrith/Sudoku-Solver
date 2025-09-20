@@ -1,4 +1,4 @@
-// Connects UI and logic
+// Connects UI and logic 
 
 import {
   setupUIEvents,

@@ -1,4 +1,4 @@
-// Generates a sudoku puzzle based on difficulty
+// Generates a sudoku puzzle based on difficulty 
  
 import { solveSudoku } from "./solver.js";
 

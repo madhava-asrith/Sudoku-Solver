@@ -1,4 +1,4 @@
-// Validates if a number can be placed at a given position
+// Validates if a number can be placed at a given position 
 
 export function isSafe(board, row, col, num, n) {
   const size = n * n;

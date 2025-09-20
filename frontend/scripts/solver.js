@@ -1,4 +1,4 @@
-// Uses backtracking to solve any n x n block sudoku (e.g., 9x9, 16x16)
+// Uses backtracking to solve any n x n block sudoku (e.g., 9x9, 16x16) 
 
 import { isSafe } from "./validation.js";
 

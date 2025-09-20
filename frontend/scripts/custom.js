@@ -1,4 +1,4 @@
-// scripts/custom.js
+// scripts/custom.js 
 
 import { solveSudoku } from './solver.js';
 
