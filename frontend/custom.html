@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Custom Sudoku Solver</title>
-  <link rel="stylesheet" href="style/style.css" />
+  <link rel="stylesheet" href="style/main.css" />
+  <link rel="stylesheet" href="style/custom.css" />
 </head>
 <body>
 
@@ -14,27 +15,53 @@
   </header>
 
   <main>
-    <section class="config">
-      <label for="custom-grid-size">Grid Block Size (n):</label>
-      <select id="custom-grid-size">
-        <option value="3" selected>3 x 3</option>
-        <option value="4">4 x 4</option>
-        <option value="5">5 x 5</option>
-      </select>
-      
-      <button id="generate-grid">Generate Grid</button>
+    <section class="upload-section">
+      <div class="upload-container">
+        <h3>Upload Sudoku Image</h3>
+        
+        <!-- File input (hidden) -->
+        <input type="file" id="fileInput" class="file-input" accept="image/*">
+        
+        <!-- Select file button -->
+        <button id="selectBtn" class="select-btn">Select Image</button>
+        
+        <!-- File info display -->
+        <div id="fileInfo" class="file-info" style="display: none;">
+            Selected: <span id="fileName"></span>
+        </div>
+        
+        <!-- Upload button -->
+        <button id="uploadBtn" class="upload-btn" disabled>Upload</button>
+        
+        <!-- Message display -->
+        <div id="message"></div>
+      </div>
     </section>
 
-    <section class="game custom-game" style="display: none;">
-      <div class="sudoku-grid" id="custom-grid">
-        <!-- Grid inputs generated here -->
+    <section class="config">
+      <div class ="config-container grid-toggle-stack">
+        <label for="custom-grid-size">Grid Block Size (n):</label>
+        <select id="custom-grid-size">
+          <option value="3" selected>3 x 3</option>
+          <option value="4">4 x 4</option>
+          <option value="5">5 x 5</option>
+        </select>
+        
+        <button id="generate-grid">Generate Grid</button>
+        
+        <div class="game-content custom-game" style="display: none;">
+          <div class="sudoku-grid" id="custom-grid">
+            <!-- Grid inputs generated here -->
+          </div>
+  
+          <div class="controls">
+            <button id="toggle-input-btn">Start Input</button>
+            <button id="solve-custom-btn" disabled>Solve Puzzle</button>
+            <button id="reset-custom-btn">Reset Puzzle</button>
+          </div>
+        </div>
       </div>
 
-      <div class="controls">
-        <button id="toggle-input-btn">Start Input</button>
-        <button id="solve-custom-btn" disabled>Solve Puzzle</button>
-        <button id="reset-custom-btn">Reset Puzzle</button>
-      </div>
     </section>
 
     <script type="module" src="scripts/custom.js"></script>
@@ -42,3 +69,13 @@
 
 </body>
 </html>
+
+
+<!-- uploaded puzzle, so take the user to a new page with options like
+ upload image into a selection menu, then upload button which displays the puzzle obtained by
+ parsing the image, then an update button to update any incorrect pieces, then a solve button to 
+ call the solver,  -->
+ <!-- the image is sent to the backend for processing, where i will train the backend on mnist handwriting data to
+   recognize the digits in the uploaded puzzle image. and use opencv to process the image and extract the puzzle grid.
+   then i will send the processed board back to the frontend, which will display the board first, ask for any updates
+   or incorrect grid elements, then i will use the existing solver function to solve and display the solution. -->

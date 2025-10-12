@@ -1,7 +1,7 @@
 /* Reset and base styles */
 * {
   box-sizing: border-box;
-  margin: 0;
+  margin: 0; 
   padding: 0;
   font-family: 'Segoe UI', sans-serif;
 }
@@ -32,6 +32,10 @@ header h1 {
   text-decoration: none;
   border-radius: 6px;
   transition: background-color 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  font-weight: 500;
+  font-size: 14px;
+  margin-right: 10px;
 }
 
 .custom-btn:hover {
@@ -40,7 +44,9 @@ header h1 {
 
 /* Config area */
 .config {
+  display: flex;
   text-align: center;
+  justify-content: center;
   margin-bottom: 20px;
 }
 
@@ -214,7 +220,7 @@ body.dark .diff-btn.selected {
 }
 
 /* Adjust back-to-main button appearance */
-.custom-btn {
+#custom-grid .custom-btn {
   font-weight: 500;
   font-size: 14px;
   margin-right: 10px;
@@ -230,7 +236,7 @@ body.dark .diff-btn.selected {
 }
 
 /* Sudoku cell styles (reused from main page) */
-.sudoku-cell {
+#custom-grid .sudoku-cell {
   width: 40px;
   height: 40px;
   text-align: center;
@@ -241,14 +247,14 @@ body.dark .diff-btn.selected {
   border-radius: 4px;
 }
 
-.sudoku-cell:disabled {
+#custom-grid .sudoku-cell:disabled {
   background-color: #f0f0f0;
   font-weight: bold;
   color: #333;
 }
 
 /* Live correct cell class */
-.cell-correct {
+#custom-grid .cell-correct {
   background-color: #e5ffe5;
   border: 2px solid #26a69a;
 }
@@ -261,4 +267,8 @@ body.dark .diff-btn.selected {
   border: none;
   border-radius: 5px;
   cursor: pointer;
+}
+
+#generate-grid:hover {
+  background-color: #1e8449;
 }

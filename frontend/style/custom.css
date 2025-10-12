@@ -1,0 +1,176 @@
+/* Popup container */
+  .upload-container {
+    background: #fff;
+    padding: 20px 30px;
+    border-radius: 10px;
+    width: 350px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    text-align: center;
+    position: relative;
+  }
+
+.file-input {
+    display: none;
+}
+
+.select-btn, .upload-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 5px;
+}
+
+.select-btn {
+    background-color: #007bff;
+    color: white;
+}
+
+.upload-btn {
+    background-color: #28a745;
+    color: white;
+}
+
+.upload-btn:disabled {
+    background-color: #6c757d;
+    cursor: not-allowed;
+}
+
+.file-info {
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+.message {
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Example styling for your existing input field */
+.puzzle-input {
+    width: 100%;
+    height: 120px;
+    margin: 10px 0;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 12px;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    display: none; /* hidden by default */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+  
+
+/* Close button */
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 18px;
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+
+.upload-section {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+    padding: 20px 0;
+}
+
+.config-container{
+    background: #fff;
+    padding: 20px 30px;
+    border-radius: 10px;
+    width: 350px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    text-align: center;
+    position: relative;
+}
+
+/* supposedly for putting the toggle and grid one below the other */
+.grid-toggle-stack {
+  background: #fff;
+  padding: 20px 30px;
+  border-radius: 10px;
+  width: auto; /* Same width as upload container */
+  max-width: 90vw;
+  min-width: 350px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  text-align: center;
+  position: relative;
+  display: inline-block;
+  /* Stack children vertically by default */
+}
+
+.grid-toggle-stack select,
+.grid-toggle-stack button {
+  margin: 10px 0; /* Spacing between toggle elements */
+}
+
+.custom-game {
+  margin-top: 20px; /* Space between the toggle buttons and the grid */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#custom-grid {
+  margin: 0 auto; /* Center horizontally */
+}
+
+/* Style for extracted cells from image */
+.cell-extracted {
+  background-color: #e3f2fd;
+  font-weight: 500;
+}
+
+/* Style for low confidence cells - highlighted */
+.cell-low-confidence {
+  background-color: #fff3cd !important;
+  border: 2px solid #ffc107 !important;
+  font-weight: bold;
+}
+
+/* Style for solved cells */
+.cell-correct {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+/* Warning message style */
+.message.warning {
+  background-color: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffc107;
+  padding: 10px;
+  border-radius: 4px;
+  margin: 10px 0;
+}

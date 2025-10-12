@@ -1,0 +1,14 @@
+{
+  "target_size": [
+    28,
+    28
+  ],
+  "min_contour_area": 10,
+  "max_contour_area": 10000,
+  "gaussian_blur_kernel": 5,
+  "adaptive_thresh_block_size": 11,
+  "adaptive_thresh_c": 2,
+  "morphology_kernel_size": 3,
+  "digit_fill_threshold": 0.02,
+  "confidence_threshold": 0.9
+}

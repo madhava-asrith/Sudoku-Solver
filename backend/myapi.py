@@ -6,6 +6,11 @@ from PIL import Image
 from pathlib import Path
 import shutil
 from fastapi.middleware.cors import CORSMiddleware
+import torch
+import numpy as np
+import json
+from typing import Dict, Any
+from model_training.sudoku_model import SudokuDigitCNN, SudokuPreprocessor, SudokuDigitClassifier
 
 app = FastAPI()
 
@@ -17,63 +22,152 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+MODEL_PATH = "model_training/sudoku_model.pth"
+CONFIG_PATH = "model_training/model_config.json"
+
+# iniialize classifier
+classifier = None
+
+@app.on_event("startup")
+async def load_model():
+    global classifier
+    try:
+        classifier = SudokuDigitClassifier()
+        classifier.load_model(model_path=str(MODEL_PATH), config_path=str(CONFIG_PATH))
+        print("Model loaded successfully.")
+    except Exception as e:
+        print(f"Error loading model: {str(e)}")
+        classifier = None
+
+def solve_sudoku(board: list, n: int = 3) -> bool:
+    size = n * n
+
+    def is_valid(board, row, col, num):
+        if num in board[row]:
+            return False
+
+        if num in [board[i][col] for i in range(size)]:
+            return False
+
+        box_row, box_col = (row // n) * n, (col // n) * n
+        for i in range(box_row, box_row + n):
+            for j in range(box_col, box_col + n):
+                if board[i][j] == num:
+                    return False
+        return True
+    
+    def solve():
+        for i in range(size):
+            for j in range(size):
+                if board[i][j] == 0:
+                    for num in range(1, size + 1):
+                        if is_valid(board, i, j, num):
+                            board[i][j] = num
+                            if solve():
+                                return True
+                            board[i][j] = 0
+                    return False
+        return True
+    
+    return solve()
+
 UPLOAD_DIR = Path("uploads")
 UPLOAD_DIR.mkdir(exist_ok=True)
 
 @app.post("/upload")
 async def upload_file(file: UploadFile = File(...)):
     try:
-
-        # Validate the file type
         if not file.content_type.startswith("image/"):
             raise HTTPException(status_code=400, detail="Invalid file type. Please upload an image.")
-        
-        # read file content into memory
-        file_content = await file.read()  
 
-        # Method 1: keep in memory
+        # Read file content into memory
+        file_content = await file.read()
         image_bytes = io.BytesIO(file_content)
 
-        # Validate its a proper image using PIL
+        # Validate the image
         try:
             image = Image.open(image_bytes)
-            image.verify()  # Verify that it is, in fact an image
+            image.verify()
         except Exception:
             raise HTTPException(status_code=400, detail="Uploaded file is not a valid image.")
         
-        # Reset BytesIO pointer for further processing
+        # Reset the BytesIO stream position
         image_bytes.seek(0)
-        
-        # Option 2: Save to disk (uncomment if you need file path for OCR)
-        """
-        file_path = UPLOAD_DIR / file.filename
-        with open(file_path, "wb") as buffer:
-            buffer.write(file_content)
-        print(f"Image saved to: {file_path}")
-        """
 
-        # Here's where you would call your OCR function
-        # Example calls:
+        # check if model is loaded
+        if classifier is None:
+            raise HTTPException(status_code=500, detail="Model is not loaded.")
         
-        # For in-memory processing:
-        # sudoku_grid = process_sudoku_image(image_bytes)
+        # convert to numpy array for OpenCV processing
+        image = Image.open(image_bytes)
+        image_np = np.array(image)
+
+        # If image is RGB, convert to BGR for OpenCV
+        if len(image_np.shape) == 3 and image_np.shape[2] == 3:
+            image_np = image_np[:, :, ::-1]
+
+        # Extract sudoku board
+        result = classifier.predict_sudoku_from_image(image_np)
+
+        if not result['success']:
+            raise HTTPException(status_code=400, detail="Failed to extract Sudoku board from image.")
         
-        # For file-based processing:
-        # sudoku_grid = process_sudoku_image(file_path)
+        extracted_board = []
+        for row in result['sudoku_grid']:
+            extracted_row = []
+            for cell in row:
+                if cell == '.':
+                    extracted_row.append(0)
+                else:
+                    extracted_row.append(int(cell))
+            extracted_board.append(extracted_row)
 
         return {
-            "message": "File uploaded successfully",
+            "message": "Sudoku puzzle extracted successfully.",
             "filename": file.filename,
-            "content_type": file.content_type,
-            "size": len(file_content)
-        }
-    
+            "extracted_board": extracted_board,
+            "low_confidence_cells": result.get('low_confidence_cells', [])
+        }    
+
     except HTTPException as e:
         raise e
     except Exception as e:
         print(f"Error during file upload: {str(e)}")
         raise HTTPException(status_code=500, detail="Failed to process image.")
+
+@app.post("/solve")
+async def solve_board(request: dict):
+    try:
+        board = request.get("board")
+        n = request.get("n", 3)
+
+        if not board or not isinstance(board, list) or len(board) != n * n or any(len(row) != n * n for row in board):
+            raise HTTPException(status_code=400, detail="Invalid board format.")
+
+        # Deep copy of the board to avoid modifying the original
+        board_copy = [row[:] for row in board]
+
+        solve_success = solve_sudoku(board_copy, n)
+
+        if not solve_success:
+            return {
+                "message": "No solution exists for the provided Sudoku puzzle.",
+                "solved_board": None,
+                "solved": False
+            }
+        
+        return {
+            "message": "Sudoku puzzle solved successfully.",
+            "solved_board": board_copy,
+            "solved": True
+        }
     
+    except HTTPException as e:
+        raise e
+    except Exception as e:
+        print(f"Error during solving: {str(e)}")
+        raise HTTPException(status_code=500, detail="Failed to solve Sudoku puzzle.")
+
 # endpoint to clean up uploaded files
 @app.delete("/cleanup")
 async def cleanup_uploads():
