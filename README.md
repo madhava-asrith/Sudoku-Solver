@@ -1,6 +1,8 @@
 # Sudoku Solver Web App
 
-An interactive, web-based Sudoku solver that supports both auto-generated puzzles and custom grid input. This project allows users to choose puzzle difficulty, select grid sizes (e.g. 9x9, 16x16), solve puzzles with live validation and mistake tracking, and even input custom puzzles for solution.
+An interactive, web-based Sudoku solver that supports both auto-generated puzzles and custom grid input. This project allows users to choose puzzle difficulty, select grid sizes (e.g. 9x9, 16x16), solve puzzles with live validation and error tracking, and even input custom puzzles for solution.
+
+(Image upload feature under development...I will update the repo in due time.)
 
 ## 🔧 Features
 
